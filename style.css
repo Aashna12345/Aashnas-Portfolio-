@@ -1,58 +1,288 @@
-body, html {
-    height: 100%;
+
+/* Modern Portfolio Design */
+
+* {
+    box-sizing: border-box;
 }
 
-/* The hero image */
+html {
+    scroll-behavior: smooth;
+}
+
+html body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #26352e;
+    background: #faf9f6;
+}
+
+/* Cover Photo */
+
 .hero-image {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("aashna.jpeg");
-    height: 100vh;
+    background-image: linear-gradient(
+        rgba(15, 30, 22, 0.48),
+        rgba(15, 30, 22, 0.60)
+    ), url("aashna.jpeg");
+    height: 75vh;
+    min-height: 400px;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
 }
 
-/* Place text in the middle of the image */
 .hero-text {
-  text-align: center;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    width: 90%;
+    max-width: 1000px;
 }
 
-  .container-fluid {
-    padding-top: 70px;
-    padding-bottom: 70px;
-  }
-
-.hover:hover .img-responsive {
-  opacity: 0.3;
+.hero-text h1 {
+    font-size: clamp(32px, 5vw, 60px) !important;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.25);
 }
 
-.hover:hover .img {
-  opacity: 0.3;
+.hero-text p:empty {
+    display: none;
 }
 
+/* Section Spacing */
 
-.bg-b {
-  background: #2d2d30;
-  color: #bdbdbd;
+body .container-fluid {
+    padding: 36px 6%;
 }
-.bg-w h3 {color: #fff;}
-.bg-w p {color: #fff;}
 
-.bg-w {
-  background: #fff;
-  color: #2d2d30;
+body .container-fluid > .row {
+    max-width: 1400px;
+    margin: 0 auto;
 }
-.bg-w h3 {color: #2d2d30;}
-.bg-w p {color: #2d2d30;}
 
+body .container-fluid > br,
+body > br {
+    display: none;
+}
 
+/* Main Section Titles */
 
+body .container-fluid > h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 30px;
+}
 
+body .container-fluid > h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #8ca58e;
+    margin: 16px auto 0;
+    border-radius: 5px;
+}
 
+/* Project Titles */
 
+body .container-fluid h3 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 12px 0 20px;
+}
 
+/* Project Descriptions */
+
+body .container-fluid p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 18px 0 24px;
+    text-align: left;
+}
+
+/* Project Images */
+
+body .container-fluid.text-center .img-responsive {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+    transition: transform 0.25s ease,
+                opacity 0.25s ease;
+}
+
+body .container-fluid.text-center a:hover img {
+    transform: translateY(-4px);
+    opacity: 0.85;
+}
+
+body .container-fluid.text-center .row > div {
+    padding: 10px 22px 20px;
+}
+
+/* Light Sections */
+
+body .bg-w {
+    background: #faf9f6;
+    color: #26352e;
+}
+
+body .bg-w h1,
+body .bg-w h3 {
+    color: #263f33;
+}
+
+body .bg-w p {
+    color: #37443c;
+}
+
+/* Dark Green Sections */
+
+body .bg-b {
+    background: #263f33;
+    color: #f5f3eb;
+}
+
+body .bg-b h1,
+body .bg-b h3 {
+    color: #ffffff;
+}
+
+body .bg-b p {
+    color: #f5f3eb;
+}
+
+/* Course Goals */
+
+body .container-fluid.text-left {
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+body .container-fluid.text-left > h3 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 26px;
+}
+
+body .container-fluid.text-left .row > div {
+    padding: 8px 22px;
+}
+
+body .container-fluid.text-left p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 12px 0 20px;
+}
+
+body .container-fluid.text-left p em {
+    display: block;
+    font-size: 21px;
+    font-weight: 750;
+    font-style: normal;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+body .bg-w.text-left p em {
+    color: #355b45;
+}
+
+body .bg-b.text-left p em {
+    color: #c9dfc8;
+}
+
+/* Modal Windows */
+
+body .portfolio-modal .modal-lg {
+    width: 94%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+body .portfolio-modal .modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+body .portfolio-modal .container {
+    width: 100%;
+}
+
+body .portfolio-modal .col-lg-8 {
+    width: 100%;
+}
+
+body .portfolio-modal .modal-body {
+    padding: 24px;
+    text-align: center;
+}
+
+body .portfolio-modal img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+body .portfolio-modal iframe {
+    max-width: 100%;
+}
+
+body .portfolio-modal .btn-primary {
+    background: #355b45;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+body .portfolio-modal .btn-primary:hover {
+    background: #263f33;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 767px) {
+
+    body .container-fluid {
+        padding: 25px 5%;
+    }
+
+    body .container-fluid > h1 {
+        font-size: 32px;
+    }
+
+    body .container-fluid h3 {
+        font-size: 23px;
+    }
+
+    body .container-fluid.text-left > h3 {
+        font-size: 28px;
+    }
+
+    body .container-fluid.text-center .img-responsive {
+        height: 260px;
+    }
+
+    .hero-image {
+        height: 60vh;
+    }
+
+    body .container-fluid.text-left .row > div {
+        padding: 5px 10px;
+    }
+}
